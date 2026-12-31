@@ -5,7 +5,7 @@
 
 > **当前版本：v0.3.0-preview（Windows x64，构建快照 2026-12-31）**
 > 这是一个**预览 / 评估构建**：未代码签名、无安装器、无自动更新；Windows SmartScreen 可能提示未知发布者。
-> **许可证：GNU General Public License v3.0 or later（GPL-3.0-or-later）**，见 [LICENSE](LICENSE)；两个 zip 内也各带 `LICENSE.txt`。
+> **许可证：Apache License, Version 2.0（Apache-2.0）**，见 [LICENSE](LICENSE)；两个 zip 内也各带 `LICENSE.txt`。
 > 源码：<https://github.com/APImonO/AutoAtlas> · 本分发仓库：<https://github.com/APImonO/AutoAtlas-releases>
 > **GitHub Release**：<https://github.com/APImonO/AutoAtlas-releases/releases/tag/v0.3.0-preview>（两个 zip 已作为附件上传，GitHub 记录的 SHA-256 与 `SHA256SUMS.txt` 一致）
 
@@ -13,8 +13,8 @@
 
 | 产物 | 内容 | 大小 | SHA-256 |
 |---|---|---:|---|
-| [AutoAtlas-CLI-v0.3.0-windows-x64.zip](releases/v0.3.0/AutoAtlas-CLI-v0.3.0-windows-x64.zip) | `atlas.exe` + `README.txt` + `LICENSE.txt` | 2,849,142 B | `cb1dbead…0bc6ec9` |
-| [AutoAtlas-Studio-v0.3.0-windows-x64.zip](releases/v0.3.0/AutoAtlas-Studio-v0.3.0-windows-x64.zip) | `autoatlas-desktop.exe` + `WebView2Loader.dll` + `README.txt` + `LICENSE.txt` | 13,402,149 B | `56ac7931…5406f` |
+| [AutoAtlas-CLI-v0.3.0-windows-x64.zip](releases/v0.3.0/AutoAtlas-CLI-v0.3.0-windows-x64.zip) | `atlas.exe` + `README.txt` + `LICENSE.txt` | 2,854,614 B | `e9842419…200217` |
+| [AutoAtlas-Studio-v0.3.0-windows-x64.zip](releases/v0.3.0/AutoAtlas-Studio-v0.3.0-windows-x64.zip) | `autoatlas-desktop.exe` + `WebView2Loader.dll` + `README.txt` + `LICENSE.txt` | 13,404,780 B | `11c758f8…451cfd` |
 
 完整哈希在 [releases/v0.3.0/SHA256SUMS.txt](releases/v0.3.0/SHA256SUMS.txt)；机器可读信息在 [manifest.json](releases/v0.3.0/manifest.json) 与 [releases/latest.json](releases/latest.json)。
 发布说明：[releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)。
@@ -95,7 +95,7 @@ AutoAtlas-releases/
 
 ## 来源与可复现性
 
-- 构建快照：源码仓库 `../AutoAtlas` 的 2026-12-31 工作树（**源码目录没有 `.git`**，所以无法给出 commit；以构建时间 + 产物 SHA-256 标识）。
+- 构建快照：源码仓库 <https://github.com/APImonO/AutoAtlas>，commit `f364ecc547a03462fedc46c9c9ef7f70a3dcc9c5`（tag `v0.3.0-preview`）；2026-12-31，含 T1-1 导入置信度、Apache-2.0 许可、226 本地测试。以该 commit + 产物 SHA-256 标识。
 - CLI 由源码 `cargo build --release` 生成（`atlas.exe` v0.3.0）；Studio 由 `cargo build --release --manifest-path desktop/Cargo.toml` 生成（随后用此 exe 实跑验证窗口/健康检查/退出）。
 - 本仓库**不含源码**；版本内容/已知限制以本仓库 `RELEASE_NOTES.md` 与源码仓库文档为准。
 
@@ -114,4 +114,4 @@ AutoAtlas-releases/
 - 未内置 LLM；Auto Rewrite 需你自带 agent CLI；真实 Claude Code/Codex 未实测；无强 sandbox；无 git/PR 自动化；无 token/成本预算。
 - CI 工作流模板 / MCP 工具未在真实 GitHub 托管 runner / 真实 MCP 客户端实测；MCP 仍建议本地受信任客户端使用。
 - 质量评估默认静态；`verification.strict` 是显式 opt-in；coverage/mutation 等未内建。
-- 许可证：**GPL-3.0-or-later**（见 [LICENSE](LICENSE)）；再分发须遵守 GPLv3（提供对应源码、保留声明等）。第三方依赖保留各自许可证。
+- 许可证：**Apache-2.0**（见 [LICENSE](LICENSE)）；再分发须遵守 Apache-2.0（保留版权与许可证声明、修改文件注明变更等）。第三方依赖保留各自许可证。

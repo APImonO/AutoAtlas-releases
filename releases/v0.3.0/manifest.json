@@ -4,13 +4,13 @@
     "version":  "0.3.0",
     "tag":  "v0.3.0",
     "channel":  "preview",
-    "publishedAt":  "2026-12-31T22:40:46+08:00",
+    "publishedAt":  "2026-12-31T23:34:50+08:00",
     "platform":  "windows-x64",
     "source":  {
                    "repository":  "AutoAtlas",
                    "path":  "../AutoAtlas",
-                   "commit":  null,
-                   "note":  "Source working tree has no .git; artifacts built from the 2026-12-31 source snapshot, identified by build timestamps and SHA-256 below."
+                   "commit":  "f364ecc547a03462fedc46c9c9ef7f70a3dcc9c5",
+                   "note":  "Built from https://github.com/APImonO/AutoAtlas commit f364ecc547a03462fedc46c9c9ef7f70a3dcc9c5 (tag v0.3.0-preview), 2026-12-31. Local test suite: 226 passed. License: Apache-2.0."
                },
     "build":  {
                   "cli":  "cargo build --release (workspace root)",
@@ -22,11 +22,11 @@
                           "id":  "cli",
                           "name":  "AutoAtlas CLI",
                           "file":  "AutoAtlas-CLI-v0.3.0-windows-x64.zip",
-                          "bytes":  2849142,
-                          "sha256":  "cb1dbeada7121b94b64c5e6b3f97fbe3d9057b48aa22562589d2682930bc6ec9",
+                          "bytes":  2854614,
+                          "sha256":  "e98424192b0c52c433175574180eb301ed1ff4e14591eb7a8b4b9a88ac200217",
                           "binary":  "atlas.exe",
-                          "binaryBytes":  8809997,
-                          "binarySha256":  "ba8a7712c9a0be2ea9c5f0d0946ec632b3088fc88bc3049f052f2861d3a76fb9",
+                          "binaryBytes":  8851011,
+                          "binarySha256":  "6cf0d81f8c5e5ed2ed3a5565c5a14ff8a7b56ab5701af5d85e513972a6344799",
                           "includes":  [
                                            "atlas.exe",
                                            "README.txt",
@@ -40,11 +40,11 @@
                           "id":  "studio",
                           "name":  "AutoAtlas Studio Desktop",
                           "file":  "AutoAtlas-Studio-v0.3.0-windows-x64.zip",
-                          "bytes":  13402149,
-                          "sha256":  "56ac793132cb74e9f3e1acef5e2984b555319769079d1bf5291fa2099855406f",
+                          "bytes":  13404780,
+                          "sha256":  "11c758f8c88d54b7f7bc9e1d0b26bb9549569500fb2079b904f2bf6ce4451cfd",
                           "binary":  "autoatlas-desktop.exe",
-                          "binaryBytes":  33693597,
-                          "binarySha256":  "804364cd03a6fccb006c6d55702469bd973c10caafdece87e35fcdeba28650c4",
+                          "binaryBytes":  33730191,
+                          "binarySha256":  "a59ddbab7ecce9a6b2fe10c39c1bdbfe2276441c2bdf31be7bbed4184174ad9c",
                           "includes":  [
                                            "autoatlas-desktop.exe",
                                            "WebView2Loader.dll",
@@ -59,10 +59,11 @@
                   ],
     "notes":  [
                   "Preview build; not code-signed. Windows SmartScreen may warn. No installer, auto-update, or single-instance support in this release.",
-                  "License: GNU General Public License v3.0 or later (GPL-3.0-or-later). Full text in LICENSE and in LICENSE.txt inside both zips.",
+                  "License: Apache License 2.0 (Apache-2.0). Full text in LICENSE and in LICENSE.txt inside both zips.",
+                  "Local test suite at this build: 226 passed / 0 failed (includes adapter import-confidence grading).",
                   "The CLI archive can be verified after extraction with: atlas.exe --version -\u003e atlas 0.3.0",
                   "The Studio archive must keep WebView2Loader.dll next to autoatlas-desktop.exe.",
                   "Published at https://github.com/APImonO/AutoAtlas-releases/releases ; source https://github.com/APImonO/AutoAtlas"
               ],
-    "license":  "GPL-3.0-or-later"
+    "license":  "Apache-2.0"
 }

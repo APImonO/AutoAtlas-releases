@@ -14,7 +14,7 @@
 
 ### Changed / 注意
 
-- 这是**预览**：版本号 0.3.0 沿用源码 crate 版本；源码仓库无 `.git`，无法提供 commit；以构建时间 + 产物 SHA-256 为准。
+- 这是**预览**：版本号 0.3.0 沿用源码 crate 版本；源码仓库 <https://github.com/APImonO/AutoAtlas>，commit `f364ecc547a03462fedc46c9c9ef7f70a3dcc9c5`（tag `v0.3.0-preview`）。以该 commit + 产物 SHA-256 为准。
 - 默认仍为静态评估（`verification.strict: false`）；要收紧须显式配置 `verification.strict: true` 并运行 `--run-commands`。
 - 未签名；无安装包/自动更新/单实例；桌面默认项目根是构建机路径 → 分发后必须传项目目录参数。
 
@@ -24,4 +24,4 @@
 
 ### License
 
-**GPL-3.0-or-later**（GNU General Public License v3.0 or later）；见仓库根 `LICENSE`，zip 包内附 `LICENSE.txt`。源码：<https://github.com/APImonO/AutoAtlas>。
+**Apache-2.0**（Apache License, Version 2.0）；见仓库根 `LICENSE`，zip 包内附 `LICENSE.txt`。源码：<https://github.com/APImonO/AutoAtlas>。
