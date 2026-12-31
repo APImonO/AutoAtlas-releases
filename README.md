@@ -7,6 +7,7 @@
 > 这是一个**预览 / 评估构建**：未代码签名、无安装器、无自动更新；Windows SmartScreen 可能提示未知发布者。
 > **许可证：GNU General Public License v3.0 or later（GPL-3.0-or-later）**，见 [LICENSE](LICENSE)；两个 zip 内也各带 `LICENSE.txt`。
 > 源码：<https://github.com/APImonO/AutoAtlas> · 本分发仓库：<https://github.com/APImonO/AutoAtlas-releases>
+> **GitHub Release**：<https://github.com/APImonO/AutoAtlas-releases/releases/tag/v0.3.0-preview>（两个 zip 已作为附件上传，GitHub 记录的 SHA-256 与 `SHA256SUMS.txt` 一致）
 
 ## 下载
 
