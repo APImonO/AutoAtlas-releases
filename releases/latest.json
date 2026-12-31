@@ -1,27 +1,27 @@
 {
-    "schemaVersion":  "1",
-    "product":  "AutoAtlas",
-    "version":  "0.3.0",
-    "tag":  "v0.3.0",
-    "channel":  "preview",
-    "publishedAt":  "2026-12-31T23:34:50+08:00",
-    "releaseDir":  "releases/v0.3.0",
-    "manifest":  "releases/v0.3.0/manifest.json",
-    "notes":  "releases/v0.3.0/RELEASE_NOTES.md",
-    "artifacts":  [
-                      {
-                          "id":  "cli",
-                          "file":  "releases/v0.3.0/AutoAtlas-CLI-v0.3.0-windows-x64.zip",
-                          "sha256":  "e98424192b0c52c433175574180eb301ed1ff4e14591eb7a8b4b9a88ac200217",
-                          "bytes":  2854614
-                      },
-                      {
-                          "id":  "studio",
-                          "file":  "releases/v0.3.0/AutoAtlas-Studio-v0.3.0-windows-x64.zip",
-                          "sha256":  "11c758f8c88d54b7f7bc9e1d0b26bb9549569500fb2079b904f2bf6ce4451cfd",
-                          "bytes":  13404780
-                      }
-                  ],
-    "license":  "Apache-2.0",
-    "sourceCommit":  "f364ecc547a03462fedc46c9c9ef7f70a3dcc9c5"
+  "schemaVersion": "1",
+  "product": "AutoAtlas",
+  "version": "0.3.0",
+  "tag": "v0.3.0-preview",
+  "channel": "preview",
+  "publishedAt": "2027-01-01T01:42:42+08:00",
+  "releaseDir": "releases/v0.3.0",
+  "manifest": "releases/v0.3.0/manifest.json",
+  "notes": "releases/v0.3.0/RELEASE_NOTES.md",
+  "artifacts": [
+    {
+      "id": "cli",
+      "file": "releases/v0.3.0/AutoAtlas-CLI-v0.3.0-windows-x64.zip",
+      "sha256": "fb5a0d20a482d762cd5ce463b562a528cabdef2711ac13d225e3d1a8c7af0ef9",
+      "bytes": 3128476
+    },
+    {
+      "id": "studio",
+      "file": "releases/v0.3.0/AutoAtlas-Studio-v0.3.0-windows-x64.zip",
+      "sha256": "bac8d499ec43a17f10767e087a1331fafb89709bb49042eee6fb4d98de4e4dc2",
+      "bytes": 14460043
+    }
+  ],
+  "license": "Apache-2.0",
+  "sourceCommit": "995dc91685249a6d15d1dc7f1fcbe67700fbc7b3"
 }
