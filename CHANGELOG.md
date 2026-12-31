@@ -1,8 +1,37 @@
 # AutoAtlas Releases — CHANGELOG
 
-## v0.3.0-preview — 2027-01-01 刷新构建（Windows x64，source 995dc91，267 tests）
+## v0.3.0-preview — 2027-01-01 release-hotfix：Studio UI 资源随包（Windows x64，source 995dc91 + hotfix，267 tests）
+
+修复当日 01:42 第一轮刷新包缺少 Studio 网页静态资源的缺口（无源码机器上 `atlas studio` / 桌面壳找不到 `studio/index.html`）。本 hotfix 包取代 01:42 包；资产名、dist 目录、tag 均不变。
+详细说明与校验和见 [releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)。
+
+### Fixed / hotfix
+
+- `src/studio.rs::find_studio_dir`：优先查 exe 同目录 `ui\`，其次 exe 同目录 `studio\`、父目录 `ui` / `studio\ui`，再退回源码 `CARGO_MANIFEST_DIR/studio` 与 cwd `studio\`；`AUTOATLAS_STUDIO_DIR` 仍最高优先。用含 hotfix 源码重编 CLI 与 desktop release。
+- 两个 zip 根均新增 `ui/`（正斜杠标准 ZIP 条目），仅 4 个静态文件、与源码 `studio/` 逐字节一致（不含 README/screenshots）：`ui/index.html`（59,434 B）、`ui/style.css`（144,289 B）、`ui/app.js`（336,155 B）、`ui/demo-state.js`（39,544 B）。
+- zip 内 `README.txt` 更新：说明 bundled `ui/` 的目录要求与 `atlas.exe studio <项目路径>` 用法。
+- `manifest.json` / `latest.json`：新 bytes/sha、binaryBytes/binarySha256；`includes` 加入 `ui/*`，新增 `ui[]`（file/bytes/sha256）与 `releaseHotfix` 字段；`publishedAt=2027-01-01T01:49:13+08:00`；`source.commit` 保持 `995dc91…`，`source.note` / `build.hotfix` 注明 “release-hotfix: Studio UI assets bundled”（`studio.rs` 修改构建时未提交，lead 随后提交为新 main）。
+
+### Rebuilt / 新数值（取代 01:42）
+
+- CLI zip **3,260,659 B** · `fe169f9541265b81d87c773b2dece46380f4f3bc47b92e867d01d1d86e518da0`；Studio zip **14,592,764 B** · `8b521b895275a62a7583f97caa6e3a2d0d9dcf8a8e6e638eb9c6e9dc74d74fbf`。
+- `atlas.exe` **9,824,606 B**（`3b9d0c31e454457398eef5e1e89559af095d3b952640f193a4ff7f05df59be32`）；`autoatlas-desktop.exe` **35,414,734 B**（`f61663f6ab521a9eefeffafe9ac4a0d43b2658efb04ba49b5f18e2aeb402d50d`）；`WebView2Loader.dll` 不变（160,880 B，`86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5`）。
+- `ui/` 4 文件（两 zip 相同）：`index.html` 59,434 B / `7fd4a060324ab44e67a3e790ba772abc310c2e3d58e81aae4d9df90795696402`；`style.css` 144,289 B / `b2d306ad641bf4377769e315415699d0605b8aa2b7b12a7633cd42ff6e77fd73`；`app.js` 336,155 B / `2a2aff710da7cbbf4bcda9c9392a5446e05cb97361c84cae187fbe0a906cdd54`；`demo-state.js` 39,544 B / `18f906032a1dd7f1ab4611a53e4b321458490ef676034715ef11460a39e59c17`。
+
+### Verified
+
+- `cargo test`（含 hotfix 源码）→ **267 passed / 0 failed**（exit 0，50.0s）；CLI build exit 0 21.2s；desktop build exit 0 47.2s（仅既有 ld manifest 告警）。
+- 解包到 `%TEMP%` 独立目录、demo 用副本、cwd 不在源码、未设 `AUTOATLAS_STUDIO_DIR`：`atlas.exe studio … --port 4337` 日志 `assets: …\cli\ui`；`/`、`/app.js`、`/style.css`、`/demo-state.js` 均 200 且 SHA 与包内一致；desktop 日志 `assets: …\studio\ui`，CDP `readyState=complete`、`__TAURI__`、`is-desktop`、label `main`、1600×1000 @1.5 DPR、样式/脚本加载正常，`fetch('/app.js')`/`fetch('/style.css')` 200，Tauri `close()` 后进程退出、端口释放。
+- `verify-release.ps1 -Release v0.3.0` → ALL OK（exit 0）；`scripts/install.ps1 -FromDirectory … -InstallDir <temp> -NoPath` 离线实跑 exit 0（装后 `bin\ui\`、`studio\ui\` 均在；`atlas --version` → atlas 0.3.0）。
+
+### Known limits（仍未做 / 未实测）
+
+仍未签名；无安装器（NSIS/MSI）、无自动更新、无单实例；C3 外部 LLM 改写 prompt 未实现；真实 Claude Code / Codex、托管 CI、真实 MCP 客户端未实测；在线 raw URL 安装与修改用户 PATH 未测。**解压/安装后必须保留 `ui\` 与可执行文件同目录，不要只拷贝 exe**；`AUTOATLAS_STUDIO_DIR` 仍可覆盖资源目录。
+
+## v0.3.0-preview — 2027-01-01 第一轮刷新（01:42，已被 01:49 hotfix 取代；Windows x64，source 995dc91，267 tests）
 
 用当前源码 main（`995dc91685249a6d15d1dc7f1fcbe67700fbc7b3`）重建 CLI 与 Studio 桌面包并重新发布。资产名不变；GitHub release tag 仍 `v0.3.0-preview`，dist 目录仍 `releases/v0.3.0`。
+（以下是 01:42 第一轮刷新的记录，其字节/哈希已被 01:49 hotfix 取代，仅保留历史。）
 详细说明与校验和见 [releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)。
 
 ### Added / 本次新增

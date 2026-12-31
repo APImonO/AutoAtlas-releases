@@ -4,34 +4,46 @@
   "version": "0.3.0",
   "tag": "v0.3.0-preview",
   "channel": "preview",
-  "publishedAt": "2027-01-01T01:42:42+08:00",
+  "publishedAt": "2027-01-01T01:49:13+08:00",
   "platform": "windows-x64",
+  "releaseHotfix": "release-hotfix: Studio UI assets bundled (ui/ at archive root in both zips)",
   "source": {
     "repository": "AutoAtlas",
     "path": "../AutoAtlas",
     "commit": "995dc91685249a6d15d1dc7f1fcbe67700fbc7b3",
-    "note": "Built from https://github.com/APImonO/AutoAtlas commit 995dc91685249a6d15d1dc7f1fcbe67700fbc7b3 (main, 2027-01-01 refresh; GitHub release tag v0.3.0-preview). Local test suite: 267 passed / 0 failed. License: Apache-2.0."
+    "note": "Built from https://github.com/APImonO/AutoAtlas commit 995dc91685249a6d15d1dc7f1fcbe67700fbc7b3 (main, 2027-01-01 refresh) PLUS release-hotfix: Studio UI assets bundled. The hotfix changes src/studio.rs::find_studio_dir to resolve ui/ next to the executable first; it was an uncommitted working-tree change at build time (maintainer commits it as the new main afterwards). Local test suite before the packaging hotfix: 267 passed / 0 failed. License: Apache-2.0."
   },
   "build": {
     "cli": "cargo build --release (source root)",
     "desktop": "cargo build --release --manifest-path desktop/Cargo.toml",
     "builtOn": "Windows x64, rustc 1.101.0 / cargo 1.101.0, stable-x86_64-pc-windows-gnu (MinGW-w64 UCRT)",
-    "builtAt": "2027-01-01T01:40:22+08:00 (CLI) / 2027-01-01T01:41:00+08:00 (Studio)"
+    "builtAt": "2027-01-01T01:48:10+08:00 (CLI) / 2027-01-01T01:48:29+08:00 (Studio)",
+    "hotfix": "release-hotfix: Studio UI assets bundled (ui/index.html, ui/style.css, ui/app.js, ui/demo-state.js at archive root)"
   },
   "artifacts": [
     {
       "id": "cli",
       "name": "AutoAtlas CLI",
       "file": "AutoAtlas-CLI-v0.3.0-windows-x64.zip",
-      "bytes": 3128476,
-      "sha256": "fb5a0d20a482d762cd5ce463b562a528cabdef2711ac13d225e3d1a8c7af0ef9",
+      "bytes": 3260659,
+      "sha256": "fe169f9541265b81d87c773b2dece46380f4f3bc47b92e867d01d1d86e518da0",
       "binary": "atlas.exe",
-      "binaryBytes": 9823582,
-      "binarySha256": "c7a8bc9cbaaf614341d2ebc0e492a2bf9b541dd58046d07c80cd37f731b3c1d1",
+      "binaryBytes": 9824606,
+      "binarySha256": "3b9d0c31e454457398eef5e1e89559af095d3b952640f193a4ff7f05df59be32",
       "includes": [
         "atlas.exe",
+        "ui/index.html",
+        "ui/style.css",
+        "ui/app.js",
+        "ui/demo-state.js",
         "README.txt",
         "LICENSE.txt"
+      ],
+      "ui": [
+        {"file": "ui/index.html", "bytes": 59434, "sha256": "7fd4a060324ab44e67a3e790ba772abc310c2e3d58e81aae4d9df90795696402"},
+        {"file": "ui/style.css", "bytes": 144289, "sha256": "b2d306ad641bf4377769e315415699d0605b8aa2b7b12a7633cd42ff6e77fd73"},
+        {"file": "ui/app.js", "bytes": 336155, "sha256": "2a2aff710da7cbbf4bcda9c9392a5446e05cb97361c84cae187fbe0a906cdd54"},
+        {"file": "ui/demo-state.js", "bytes": 39544, "sha256": "18f906032a1dd7f1ab4611a53e4b321458490ef676034715ef11460a39e59c17"}
       ],
       "requires": [
         "Windows 10/11 x64"
@@ -41,16 +53,26 @@
       "id": "studio",
       "name": "AutoAtlas Studio Desktop",
       "file": "AutoAtlas-Studio-v0.3.0-windows-x64.zip",
-      "bytes": 14460043,
-      "sha256": "bac8d499ec43a17f10767e087a1331fafb89709bb49042eee6fb4d98de4e4dc2",
+      "bytes": 14592764,
+      "sha256": "8b521b895275a62a7583f97caa6e3a2d0d9dcf8a8e6e638eb9c6e9dc74d74fbf",
       "binary": "autoatlas-desktop.exe",
-      "binaryBytes": 35414086,
-      "binarySha256": "84bd2bb5f8aabbb11a973c9e1ed5f4506319970cf9b34d313301787296b6e1ed",
+      "binaryBytes": 35414734,
+      "binarySha256": "f61663f6ab521a9eefeffafe9ac4a0d43b2658efb04ba49b5f18e2aeb402d50d",
       "includes": [
         "autoatlas-desktop.exe",
         "WebView2Loader.dll",
+        "ui/index.html",
+        "ui/style.css",
+        "ui/app.js",
+        "ui/demo-state.js",
         "README.txt",
         "LICENSE.txt"
+      ],
+      "ui": [
+        {"file": "ui/index.html", "bytes": 59434, "sha256": "7fd4a060324ab44e67a3e790ba772abc310c2e3d58e81aae4d9df90795696402"},
+        {"file": "ui/style.css", "bytes": 144289, "sha256": "b2d306ad641bf4377769e315415699d0605b8aa2b7b12a7633cd42ff6e77fd73"},
+        {"file": "ui/app.js", "bytes": 336155, "sha256": "2a2aff710da7cbbf4bcda9c9392a5446e05cb97361c84cae187fbe0a906cdd54"},
+        {"file": "ui/demo-state.js", "bytes": 39544, "sha256": "18f906032a1dd7f1ab4611a53e4b321458490ef676034715ef11460a39e59c17"}
       ],
       "requires": [
         "Windows 10/11 x64",
@@ -59,14 +81,15 @@
     }
   ],
   "notes": [
-    "Preview build refreshed 2027-01-01 from source commit 995dc91 (267 tests); not code-signed. Windows SmartScreen may warn. No installer (NSIS/MSI), auto-update, or single-instance support in this release.",
+    "Preview build refreshed 2027-01-01 from source commit 995dc91 + release-hotfix (Studio UI assets bundled under ui/); not code-signed. Windows SmartScreen may warn. No installer (NSIS/MSI), auto-update, or single-instance support in this release.",
+    "Release hotfix: both zips now bundle the four Studio static assets under ui/ at the archive root: ui/index.html, ui/style.css, ui/app.js, ui/demo-state.js. In the CLI zip ui/ sits next to atlas.exe; in the Studio zip ui/ sits next to autoatlas-desktop.exe. The shell resolves <exe dir>/ui first, so a zip-only install needs no source checkout and no AUTOATLAS_STUDIO_DIR. Verified from the extracted CLI zip in an isolated temp directory: atlas studio <demo> starts, reports assets: <extracted dir>/ui, and serves /, /app.js and /style.css from that bundled folder.",
     "License: Apache License 2.0 (Apache-2.0). Full text in LICENSE and in LICENSE.txt inside both zips.",
-    "Local test suite at this build: 267 passed / 0 failed (cargo test; includes evidence chain, human review, auto-prompt and approval-gated auto-rewrite tests).",
-    "New in this refresh: atlas evidence (read-only evidence-chain projection), atlas auto-prompt (read-only deterministic draft; --write drafts only; --apply --expect-hash --yes activates), atlas auto-rewrite --approve ID:HASH (approval-gated, isolated, bounded); Studio evidence-chain canvas, run selector with real before/after snapshots, human review (records only; never changes verdict or findings).",
+    "Local test suite at this build: 267 passed / 0 failed (cargo test; run before the packaging hotfix; includes evidence chain, human review, auto-prompt and approval-gated auto-rewrite tests).",
+    "New in the 2027-01-01 refresh: atlas evidence (read-only evidence-chain projection), atlas auto-prompt (read-only deterministic draft; --write drafts only; --apply --expect-hash --yes activates), atlas auto-rewrite --approve ID:HASH (approval-gated, isolated, bounded); Studio evidence-chain canvas, run selector with real before/after snapshots, human review (records only; never changes verdict or findings).",
     "Not implemented: C3 external-LLM prompt rewriting; auto-prompt / auto-rewrite call no LLM or network model. auto-rewrite is a local human tool and must not be called by CI; it needs your own agent CLI. Real Claude Code / Codex were not tested (a Node fake agent is used in tests); hosted CI runner and real MCP client use were not tested; no strong sandbox, git/PR automation or token/cost budget.",
-    "The CLI archive can be verified after extraction with: atlas.exe --version -> atlas 0.3.0; atlas.exe auto-prompt --help; atlas.exe auto-rewrite --help; atlas.exe evidence --help.",
-    "The Studio archive must keep WebView2Loader.dll next to autoatlas-desktop.exe. It requires Microsoft Edge WebView2 Runtime and a project path argument (or AUTOATLAS_PROJECT_ROOT).",
-    "Release tag: v0.3.0-preview (aligned with the GitHub Release). The dist directory and asset file names remain releases/v0.3.0 and *-v0.3.0-windows-x64.zip.",
+    "The CLI archive can be verified after extraction with: atlas.exe --version -> atlas 0.3.0; atlas.exe auto-prompt --help; atlas.exe auto-rewrite --help; atlas.exe evidence --help; atlas.exe studio <project> serves the bundled ui/ pages.",
+    "The Studio archive must keep WebView2Loader.dll and ui/ next to autoatlas-desktop.exe. It requires Microsoft Edge WebView2 Runtime and a project path argument (or AUTOATLAS_PROJECT_ROOT).",
+    "Release tag: v0.3.0-preview (aligned with the GitHub Release). The dist directory and asset file names remain releases/v0.3.0 and *-v0.3.0-windows-x64.zip. GitHub release assets are refreshed by the distribution maintainer after this local manifest was produced.",
     "Published at https://github.com/APImonO/AutoAtlas-releases/releases ; source https://github.com/APImonO/AutoAtlas"
   ],
   "license": "Apache-2.0"
