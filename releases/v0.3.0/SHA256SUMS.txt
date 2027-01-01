@@ -1,2 +1,2 @@
-fe169f9541265b81d87c773b2dece46380f4f3bc47b92e867d01d1d86e518da0  AutoAtlas-CLI-v0.3.0-windows-x64.zip
-8b521b895275a62a7583f97caa6e3a2d0d9dcf8a8e6e638eb9c6e9dc74d74fbf  AutoAtlas-Studio-v0.3.0-windows-x64.zip
+2290f66800345b91adc39af3c442edf17cf9307a541a109125a1d6796c7d590c  AutoAtlas-CLI-v0.3.0-windows-x64.zip
+a99468393162acb2f5bef140acbc221cdbd3e3c61b1915f9c9674d0b74bf28b0  AutoAtlas-Studio-v0.3.0-windows-x64.zip

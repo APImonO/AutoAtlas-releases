@@ -1,6 +1,38 @@
 # AutoAtlas Releases — CHANGELOG
 
-## v0.3.0-preview — 2027-01-01 release-hotfix：Studio UI 资源随包（Windows x64，source 995dc91 + hotfix，267 tests）
+## v0.3.0-preview — 2027-01-01 最终刷新：C Studio UI + Change Proof MVP（Windows x64，source 636a704，281 tests）
+
+用已 push、clean 的源码 main `636a704481aa05ab6b2ed0d2f8a1e3689e3e4d66` 重建 CLI / desktop release 并重打两个 zip（资产名、dist 目录、tag 不变）。取代 01:49 的 267-test 包。
+详细说明与校验和见 [releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)。
+
+### Added / 本轮新增
+
+- **C Studio UI（证据驱动草稿 / 批准式 auto rewrite，`/api/auto/*`）**：Inspector 证据节后新增 `#auto-section` — 证据加载并选中模块后自动只读预览 `POST /api/auto/draft {write:false}`（显示 id/hash/evidenceHash/blockers/scope/gaps/unknowns/完整 prompt；无 LLM）→ 显式「保存草稿」（`{write:true}`，只写 `.autoatlas/auto/prompts/`）→ 显式 apply（`POST /api/auto/apply {id,hash}`，需精确 hash）→ 显式勾选批准 + 填 agent 命令/上限 → `POST /api/auto/rewrite {approve:"<id>:<hash>",...}`。默认不写盘、不跑 agent；坏批准/非法上限 → 400 且不创建 run；始终隔离、有硬上限。
+- **Change Proof MVP**：`atlas proof [PATH] [--run <ID>] [--json] [--out <FILE>]` 只读投影一次已记录 rewrite run 为确定性 `autoatlas.change_proof` v1（outcome/verdict、before-after 证据快照、改动文件、SCOPE、预算、命令、gaps、prompt 记录摘要）；`atlas proof verify <FILE> [--json]` 离线检查结构/内部一致性/proofHash（exit 0 合法、1 无效/篡改、2 不可读/用法错误）。**self-integrity only：不是密码学签名、不是来源/身份证明、不重新验证记录事实为真**；proof 不跑 agent/command、不重分析源码、不改 artifacts（唯一写入为显式 `--out`）。`tests/proof.rs` 13 项；`docs/CHANGE_PROOF.md`。
+- **安装/使用文档与脚本**：`scripts/install.ps1`（一键，校验后安装；`-FromDirectory` 离线）、`scripts/test-install.ps1`（离线 90 checks）、`docs/INSTALL.md`、`docs/USAGE.md`、`docs/RESULTS_SUMMARY.md`、架构图。
+- **测试 267 → 281（+14）**：`tests/proof.rs` 13、`tests/studio_evidence.rs` 5→6（/api/auto 路由）等；全量 **281 passed / 0 failed**（27 result 行）。
+- **最新 Studio UI 资源**：`ui/app.js` **372,087 B**（`2b99642f…d4d33260`）、`ui/style.css` **158,023 B**（`a26fec2e…edc448cb`），`index.html`（59,434 B）/`demo-state.js`（39,544 B）未变；两 zip 的 `ui/` 与源码 `studio/` 逐字节一致。
+
+### Rebuilt / 新数值（取代 267-test 包）
+
+- CLI zip **3,461,188 B** · `2290f66800345b91adc39af3c442edf17cf9307a541a109125a1d6796c7d590c`；Studio zip **15,303,114 B** · `a99468393162acb2f5bef140acbc221cdbd3e3c61b1915f9c9674d0b74bf28b0`。
+- `atlas.exe` **10,531,090 B**（`582cd0425eece5d11de51126e5b17b95be435efca9c772023030dfb968ce358a`，10:42:08）；`autoatlas-desktop.exe` **36,563,661 B**（`4a26d7a9d6430ceb501ddf129e70023ed5f8f079c3555bbc156b041786324b5d`，10:42:41）；`WebView2Loader.dll` 未变（160,880 B，`86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5`）。
+- `manifest.json` / `latest.json`：`source.commit=636a704481aa05ab6b2ed0d2f8a1e3689e3e4d66`（已 push/clean）、`publishedAt=2027-01-01T10:43:47+08:00`、新 bytes/sha、binaryBytes/binarySha256、`includes`、`ui[]` 新哈希；移除旧的 `releaseHotfix` / “未提交 hotfix” 表述，notes 改为最终轮 281 tests / C UI / Change Proof。
+- zip 内 `README.txt` 更新（281 tests、`proof` / C UI、bundled `ui/`）；`LICENSE.txt` 仍为 Apache-2.0 全文（`47b2b7375318c574ef44d0def1e28d296e8bac5940d24d2694f5d99e7053b780`）。
+
+### Verified
+
+- `cargo build --release` CLI exit 0 19.9s；desktop exit 0 54.9s（仅既有 ld manifest 告警）。`atlas --version` → atlas 0.3.0；`proof --help` / `proof verify --help` exit 0。
+- `cargo test`：**281 passed / 0 failed**（27 result 行，复跑 16.3s，exit 0）。如实注记：首次全量运行在 `studio_evidence` 的 `review_http_route_...` 出现一次测试内 HTTP 连接竞态（ConnectionRefused），`--test studio_evidence` 单独复跑 6/6、全量复跑 281/281 通过；未改源码。
+- 解包到 `%TEMP%\autoatlas-r4b-final-verify` 独立 cwd、demo 副本、未设 `AUTOATLAS_STUDIO_DIR`：CLI `atlas studio` → `assets: …\cli\ui`；`/` 200（= index.html SHA）、`/app.js` 200 372,087 B、`/style.css` 200 158,023 B、`/demo-state.js` 200；`POST /api/auto/draft {"write":false}` → 200、`written=false`、kind `autoatlas.auto_prompt_draft`、id `auto-ccb3ebcbc6da`、hash 64、blockedFindingCount 8；无 `.autoatlas/auto`、prompts 未变、runs=0；坏批准 → 400 且 runs 仍 0。desktop：`assets: …\studio\ui`；CDP `readyState=complete`、`__TAURI__`、`is-desktop`、label `main`、1600×1000 @1.5 DPR、`#auto-section` 存在且 `data-auto-state=preview`；页面 `POST /api/auto/draft` 200；Tauri close 后进程退出、端口释放。
+- `scripts/verify-release.ps1 -Release v0.3.0` → ALL OK（exit 0）；`scripts/test-install.ps1 -FromDirectory <dist>\releases\v0.3.0` → **ALL PASS: 90 checks passed**（exit 0，12.2s；始终 `-NoPath`，User PATH 前后不变；含安装后的 `bin\atlas.exe studio` 从自有 `bin\ui` 起服）。
+
+### Known limits
+
+仍未签名；无 NSIS/MSI 安装器、无自动更新、无单实例；C3 外部 LLM 改写 prompt 未实现；`proof verify` 仅 self-integrity（非签名、非来源证明、不重验事实）；真实 Claude Code / Codex、托管 CI、真实 MCP 客户端未实测；在线 raw URL 安装未实跑（离线 90 checks 通过）。
+release 桌面实测覆盖页面加载 / `#auto-section` 自动预览 / 只读 draft 200 / 退出，未逐键点完整「保存→apply→批准→fake agent」审批流。解压/安装后必须保留 `ui\` 与可执行文件同目录，不要只拷贝 exe。
+
+## v0.3.0-preview — 2027-01-01 01:49 release-hotfix（267 tests，历史；已被 636a704 最终包取代）
 
 修复当日 01:42 第一轮刷新包缺少 Studio 网页静态资源的缺口（无源码机器上 `atlas studio` / 桌面壳找不到 `studio/index.html`）。本 hotfix 包取代 01:42 包；资产名、dist 目录、tag 均不变。
 详细说明与校验和见 [releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)。

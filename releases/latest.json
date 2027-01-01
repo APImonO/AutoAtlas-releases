@@ -4,25 +4,24 @@
   "version": "0.3.0",
   "tag": "v0.3.0-preview",
   "channel": "preview",
-  "publishedAt": "2027-01-01T01:49:13+08:00",
+  "publishedAt": "2027-01-01T10:43:47+08:00",
   "releaseDir": "releases/v0.3.0",
   "manifest": "releases/v0.3.0/manifest.json",
   "notes": "releases/v0.3.0/RELEASE_NOTES.md",
-  "releaseHotfix": "release-hotfix: Studio UI assets bundled (ui/ at archive root in both zips)",
   "artifacts": [
     {
       "id": "cli",
       "file": "releases/v0.3.0/AutoAtlas-CLI-v0.3.0-windows-x64.zip",
-      "sha256": "fe169f9541265b81d87c773b2dece46380f4f3bc47b92e867d01d1d86e518da0",
-      "bytes": 3260659
+      "sha256": "2290f66800345b91adc39af3c442edf17cf9307a541a109125a1d6796c7d590c",
+      "bytes": 3461188
     },
     {
       "id": "studio",
       "file": "releases/v0.3.0/AutoAtlas-Studio-v0.3.0-windows-x64.zip",
-      "sha256": "8b521b895275a62a7583f97caa6e3a2d0d9dcf8a8e6e638eb9c6e9dc74d74fbf",
-      "bytes": 14592764
+      "sha256": "a99468393162acb2f5bef140acbc221cdbd3e3c61b1915f9c9674d0b74bf28b0",
+      "bytes": 15303114
     }
   ],
   "license": "Apache-2.0",
-  "sourceCommit": "995dc91685249a6d15d1dc7f1fcbe67700fbc7b3"
+  "sourceCommit": "636a704481aa05ab6b2ed0d2f8a1e3689e3e4d66"
 }
