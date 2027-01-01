@@ -223,6 +223,6 @@ AutoAtlas-releases/
 - 人审只记录不改 verdict；before/after 只保存摘要快照，不保存 patch 文本；旧 run 无快照时显示 not recorded。
 - CI 工作流模板 / MCP 工具未在真实 GitHub 托管 runner / 真实 MCP 客户端实测；MCP 仍建议本地受信任客户端使用。
 - 本轮 release 桌面实测覆盖页面加载、`#auto-section` 自动预览、`POST /api/auto/draft` 只读 200 与退出；完整「保存→apply→批准→运行 fake agent」交互 E2E 由源码测试/stub/E2E 记录支持，未在 release 桌面逐键点完。
-- 在线 raw URL 安装（经 GitHub）本轮未实跑；离线 `test-install.ps1` 90 checks 通过。GitHub Release 附件需维护者上传后与本地哈希一致。
+- 安装已实测：离线 `test-install.ps1` **90 checks 通过**；在线 `scripts/install.ps1 -InstallDir <TEMP> -NoPath`（经 GitHub raw + Release 最终包）exit 0、约 10s，校验得到 CLI `2290f668…c7d590c` / Studio `a9946839…bf28b0`，安装后 `bin\ui` / `studio\ui` 齐全、`atlas --help` 含 `proof`/`auto-*`/`evidence`。GitHub Release 的 5 个附件 digest 已与本地 dist 逐一核对一致；上传传播窗口内若 SHA256 不匹配，安装器会 fail-closed 拒绝（未解压/不改已有安装）。
 - 质量评估默认静态；`verification.strict` 是显式 opt-in；coverage/mutation 等未内建。
 - 许可证：**Apache-2.0**（见 [LICENSE](LICENSE)）；再分发须遵守 Apache-2.0（保留版权与许可证声明、修改文件注明变更等）。第三方依赖保留各自许可证。
