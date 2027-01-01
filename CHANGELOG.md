@@ -1,6 +1,40 @@
 # AutoAtlas Releases — CHANGELOG
 
-## v0.3.0-preview — 2027-01-01 最终刷新：C Studio UI + Change Proof MVP（Windows x64，source 636a704，281 tests）
+## v0.3.0-preview — 2027-01-01 体验刷新：双语 Studio / --open / Lite / 可选自动更新（Windows x64，source f05b15c，281 tests）
+
+用 clean 的源码 main `f05b15c0edeaf66b35ec081338da79b77c53e37f` 重建 CLI/desktop release 并重打两个 zip（资产名、dist 目录、tag 不变）；新增第 6 个附件 `RELEASE_NOTES.en.md`。取代 636a704 的 281-test 包。
+详细说明与校验和见 [releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)、[RELEASE_NOTES.en.md](releases/v0.3.0/RELEASE_NOTES.en.md)。
+
+### Added / 本轮新增
+
+- **`atlas studio --open`**：服务监听后用默认浏览器打开 Studio URL（失败时打印 URL）；可配 `--port`；不带 `--open` 行为不变。
+- **完整双语 Studio UI + 3 步向导**：新增 `ui/i18n.js`（98,382 B，`#lang-select` 中文/English；`window.AutoAtlasI18n`）；`index.html` 60,091 B / `style.css` 171,555 B / `app.js` 383,527 B 更新；`#auto-section` 加入 `1 Review draft → 2 Save & apply → 3 Approve & run` 向导（截图 35–38）。`ui/` 由 4 → **5 文件**（新增 i18n.js）。
+- **Lite 安装（推荐；`install.ps1 -Lite`）**：只装 CLI zip（约 3.5 MB；浏览器 Studio，无需桌面壳/WebView2）；默认 full（CLI + 桌面壳）不变；full→Lite 重跑可切换并移除 `studio\`。
+- **可选自动更新（默认关闭）**：`install.ps1 -AutoUpdate` 或 `scripts/update.ps1 -RegisterAutoUpdate` 登记当前用户每日计划任务（默认 09:00；任务名 `AutoAtlas Auto Update`；仅登录时运行）；`update.ps1` 数值版本比较、仅更高版本才调用现有 `install.ps1`（沿用 SHA256 校验/回滚）；`-CheckOnly` / `-UnregisterAutoUpdate`；成功写 `update-state.json`、失败写 `update.log`。无后台服务/托盘、无系统级安装、无签名更新根、无 delta；登记失败只 warning。
+- **English edition 文档**：README.en.md、docs/en/{ARCHITECTURE,CHANGE_PROOF,GAP_LIST,INSTALL,RESULTS_SUMMARY,UPDATES,USAGE}.md；docs/UPDATES.md、docs/GAP_LIST.md；本发布新增 `RELEASE_NOTES.en.md`（第 6 个附件）。
+- 安装/更新脚本：scripts/install.ps1、update.ps1、test-install.ps1、test-update.ps1（源码仓库 main；不在 zip 内）。
+- 沿袭 281-test 线：C Studio UI（`/api/auto/*` + `#auto-section`）、Change Proof MVP（`atlas proof` / `proof verify`；self-integrity only，非签名）、证据链、B1–B4、auto-prompt / auto-rewrite、bundled `ui/`。
+
+### Rebuilt / 新数值
+
+- CLI zip **3,502,342 B** · `2a351490215becf31d2d949e32f162daae30ef31af712c18eea96fa600734f1d`；Studio zip **15,940,115 B** · `497e01a402e22292d0422f17a86047f6f1d11d82df13d5f36d04fdab926c41c9`。
+- `atlas.exe` **10,532,002 B**（`a8db81737d3115948f736d5815783d6502d984649bb5a5f72442f9b3e0b50d93`，11:40:52）；`autoatlas-desktop.exe` **37,159,920 B**（`dc4b2a50d8393ba209daa679cd3ee64f76ab700349e2269537a01b2a30b25a90`，11:42:41）；dll 未变（160,880 B，`86545b66…3dda96d5`）。
+- `ui/` 5 文件：index.html 60,091 B（`fd13f5f9…46ad56ec`）、style.css 171,555 B（`ae0ec5c5…bac21339`）、app.js 383,527 B（`86ff2ece…71ee2a49`）、demo-state.js 39,544 B（`18f90603…39e59c17`）、**i18n.js 98,382 B（`ec4c9ac3…241935a7`）**。
+- `manifest.json` / `latest.json`：`source.commit=f05b15c…`、`publishedAt=2027-01-01T11:43:17+08:00`、新 bytes/sha、binaryBytes/binarySha256、includes/`ui[]`（5 文件）、notes 更新；新增 `notesEn` 字段。
+- zip 内 `README.txt` 更新（281 tests、`--open`、Lite、双语、可选自动更新、5 文件 ui）；LICENSE 仍 Apache-2.0 全文。
+
+### Verified
+
+- 使用**隔离 `CARGO_TARGET_DIR`** 构建（默认 `target\release\atlas.exe` 被 4317/4318 服务占用，未杀、未覆盖）：`%TEMP%\atlas-r5-target-cli` CLI exit 0 64.1s；`%TEMP%\atlas-r5-target-desktop` desktop exit 0 172.5s（仅既有 ld manifest 告警）；构建后 4317/4318 仍为 PID 41092/43908，默认 exe mtime 仍 10:42:08。
+- `cargo test`（clean f05b15c）→ **281 passed / 0 failed**（27 result 行，16.8s，exit 0）。
+- 解包独立目录：CLI `assets: …\cli\ui`；`/`、`/app.js`、`/style.css`、`/demo-state.js`、`/i18n.js` 均 200 且 SHA 与包内一致；`POST /api/auto/draft {write:false}` → 200 written=false，无 `.autoatlas/auto`。desktop → `assets: …\studio\ui`，自选 4319（4317/4318 未动），CDP `readyState=complete`、`#lang-select`（zh/en）、`window.AutoAtlasI18n`、`setLang('en')` → `html lang=en-US` 且界面英文（三步向导文本出现）、`#auto-section` preview；Tauri close 后退出。
+- verify-release.ps1 → ALL OK（exit 0）；test-install.ps1 → **ALL PASS: 218 checks passed**（34.6s）；test-update.ps1 → **total=133 passed=133 failed=0**（24.7s；任务已清理、真实 LOCALAPPDATA 未动）。
+
+### Known limits
+
+未签名 preview；无 NSIS/MSI 安装器、无单实例；自动更新默认关闭、opt-in 每日计划任务（仅登录时），无后台/托盘、无系统级、无签名根、无 delta（同源 SHA-256 非签名）；C3 未做；`proof verify` 仅 self-integrity；真实 agent/托管 CI/真实 MCP 客户端未测；`--open` 未实际触发自动开浏览器（只核对了 help 与源码行为）；本轮未实跑在线 raw 安装（离线 218 checks 通过）；release 桌面未逐键点完整审批流。解压/安装后必须保留 `ui\`（5 文件）与 exe 同目录。
+
+## v0.3.0-preview — 2027-01-01 最终刷新（上一轮 636a704；已被 f05b15c 体验刷新取代，历史）：C Studio UI + Change Proof MVP（Windows x64，source 636a704，281 tests）
 
 用已 push、clean 的源码 main `636a704481aa05ab6b2ed0d2f8a1e3689e3e4d66` 重建 CLI / desktop release 并重打两个 zip（资产名、dist 目录、tag 不变）。取代 01:49 的 267-test 包。
 详细说明与校验和见 [releases/v0.3.0/RELEASE_NOTES.md](releases/v0.3.0/RELEASE_NOTES.md)。
